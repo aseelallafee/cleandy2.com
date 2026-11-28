@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>كلين دي | خدمات تنظيف احترافية</title>
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="icon" href="./favicon.ico" type="image/x-icon">
+  <link rel="shortcut icon" href="./favicon.ico" type="image/x-icon">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+          colors: {
+            primary: '#0ea5e9',
+            dark: '#1e293b',
+            silver: '#f1f5f9',
+            skyDark: '#036b9a'
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root { --primary: #0ea5e9; --dark: #1e293b; --silver: #f1f5f9; --sky-dark: #036b9a; }
+    html,body { height:100%; overflow-anchor: none; }
+    body { font-family: 'Cairo', sans-serif; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; background: #ffffff; color: var(--dark); scroll-behavior: smooth; }
+    header { transition: all .25s ease, background .35s ease; }
+
+    /* هيدر متموج */
+    header.initial-gradient {
+      background: linear-gradient(90deg, #ffffff 0%, rgba(14,165,233,0.08) 45%, var(--sky-dark) 100%);
+      background-size: 200% 100%;
+    }
+    header.scrolled { background: transparent; backdrop-filter: blur(6px); box-shadow: 0 6px 20px rgba(2,6,23,0.12); }
+
+    /* تثبيت الصورة الخلفية */
+    #hero-section {
+      background-attachment: fixed;
+    }
+
+    .nav-pill {
+      display:inline-flex; align-items:center; justify-content:center; gap:5px;
+      padding:5px 10px; border-radius:9999px; background: rgba(255,255,255,0.9);
+      color:var(--dark); font-weight:600; text-decoration:none;
+      transition: transform .12s ease, background .12s ease, color .12s ease;
+      box-shadow: 0 4px 12px rgba(2,6,23,0.05); backdrop-filter: blur(2px);
+      font-size:0.86rem; white-space:nowrap;
+    }
+    .nav-pill:hover { transform: translateY(-2px); background: rgba(255,255,255,0.98); color:var(--primary); }
+    .nav-pill.active { background: var(--primary); color: white; box-shadow: 0 8px 24px rgba(14,165,233,0.18); }
+    .header-inner { padding-top:8px; padding-bottom:8px; }
+    .nav-scroll { display:flex; gap:8px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+    .nav-scroll::-webkit-scrollbar { display:none; }
+    .nav-icon { display:none; font-size:1rem; line-height:1; }
+
+    .service-card {
+        cursor: pointer;
+        transition: transform .35s ease, box-shadow .35s ease; will-change: transform;
+    }
+    .service-card:hover { transform: translateY(-8px) scale(1.01); box-shadow: 0 18px 40px rgba(2,6,23,0.12); }
+
+    .floating-btn { box-shadow: 0 10px 30px rgba(2,6,23,0.12); transition: transform .3s cubic-bezier(.2,.8,.2,1), opacity .12s ease; display:flex; align-items:center; justify-content:center; position:fixed; left:20px; z-index:60; border:none; }
+    .floating-btn.raised { transform: translateY(-38px); }
+    .floating-whatsapp { width:48px; height:48px; padding:0; border-radius:9999px; background: #16a34a; color:#fff; bottom:20px; z-index:50; text-decoration:none; display:flex; align-items:center; justify-content:center; }
+    .floating-booking { padding:10px 14px; border-radius:9999px; background:var(--primary); color:#fff; font-weight:700; font-size:0.95rem; bottom:86px; z-index:70; cursor:pointer; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .floating-booking:hover { background:#0891b2; }
+    .floating-whatsapp:hover { background:#13833f; }
+
+    /* زر التواصل عبر واتساب تحت «احجز الآن» (2026-11-29) */
+    .hero-actions { display:flex; flex-direction:column; align-items:center; gap:12px; }
+    .wa-cta { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 22px; border-radius:9999px; background:linear-gradient(135deg,#25D366,#128C7E); color:#fff; font-weight:800; text-decoration:none; box-shadow:0 10px 26px rgba(18,140,126,.35); transition:transform .2s ease, box-shadow .2s ease; }
+    .wa-cta:hover { transform:translateY(-2px); box-shadow:0 14px 30px rgba(18,140,126,.45); }
+    .wa-cta svg { width:22px; height:22px; flex-shrink:0; }
+
+    @media (max-width:640px){
+      header .brand { font-size:1rem; }
+      .nav-pill { padding:5px 8px; font-size:0.82rem; }
+      .floating-booking { padding:8px 12px; font-size:0.92rem; bottom:78px; left:16px; }
+      .floating-whatsapp { width:44px; height:44px; bottom:18px; left:16px; }
+    }
+
+    /* على الشاشات الصغيرة جداً: تتحول الأزرار لأيقونات مدمجة فتظهر كلها بدون تمرير */
+    @media (max-width:430px){
+      .header-inner { padding-top:6px; padding-bottom:6px; }
+      header .brand { font-size:0.92rem; }
+      .nav-scroll { gap:5px; }
+      .nav-pill { width:32px; height:32px; padding:0; border-radius:9999px; transition: width .25s ease, padding .25s ease, background .15s ease; }
+      .nav-pill .nav-label { display:none; }
+      .nav-icon { display:inline-block; }
+      /* الزر النشط فقط يتوسع ليظهر اسمه، والباقي يبقى أيقونة */
+      .nav-pill.active { width:auto; padding:0 12px; gap:5px; }
+      .nav-pill.active .nav-label { display:inline-block; }
+    }
+
+    /* الشريط العائم السفلي — يظهر عند النزول ويختفي عند الصعود (للجوال والتابلت) */
+    .floating-nav {
+      position:fixed; left:50%; bottom:16px; z-index:65;
+      transform:translateX(-50%) translateY(140%);
+      display:flex; align-items:center; gap:5px;
+      background: rgba(255,255,255,0.22);
+      border: 1px solid rgba(255,255,255,0.4);
+      backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+      padding:5px; border-radius:9999px;
+      box-shadow: 0 14px 34px rgba(2,6,23,0.22), inset 0 1px 0 rgba(255,255,255,0.5);
+      opacity:0; pointer-events:none;
+      transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .3s ease;
+      max-width: calc(100% - 24px); overflow-x:auto; scrollbar-width:none;
+    }
+    .floating-nav::-webkit-scrollbar { display:none; }
+    .floating-nav.show { transform:translateX(-50%) translateY(0); opacity:1; pointer-events:auto; }
+    .floating-pill {
+      display:flex; align-items:center; justify-content:center; gap:5px;
+      width:32px; height:32px; border-radius:9999px;
+      background: rgba(255,255,255,0.35); color:var(--dark);
+      text-decoration:none; flex-shrink:0; white-space:nowrap; overflow:hidden;
+      font-weight:700; font-size:0.76rem;
+      transition: width .3s ease, padding .3s ease, background .2s ease, color .2s ease;
+    }
+    .floating-pill .nav-icon { display:inline-block; font-size:0.85rem; }
+    .floating-pill .nav-label { display:none; }
+    .floating-pill.active { width:auto; padding:0 12px; background: rgba(14,165,233,0.85); color:#fff; box-shadow: 0 6px 16px rgba(14,165,233,0.35); }
+    .floating-pill.active .nav-label { display:inline-block; }
+    @media (min-width:768px){ .floating-nav { display:none; } }
+
+    /* إخفاء الهيدر العلوي بسلاسة عند إظهار الشريط العائم */
+    #siteHeader { transition: transform .35s cubic-bezier(.2,.8,.2,1), background .35s ease, box-shadow .35s ease; }
+    #siteHeader.hide-on-scroll { transform: translateY(-100%); }
+    .header-spacer { transition: height .35s ease; }
+    .header-spacer.collapsed { height:0 !important; }
+
+    .header-spacer { height:64px; }
+
+    /* التعديل: مطابقة شفافية المودال مع الهيدر عند التمرير */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: transparent; /* Changed to transparent */
+      display: none;
+      align-items: center; justify-content: center; z-index: 90; padding: 20px; pointer-events: auto;
+      backdrop-filter: blur(6px); /* Changed to match header.scrolled blur */
+    }
+    .modal-backdrop.show {
+        display:flex;
+        /* إضافة خلفية شفافة قليلاً لتفادي الشفافية المطلقة مع الخلفية البيضاء */
+        background: rgba(0, 0, 0, 0.2);
+    }
+
+    /* المودال بشفافية عالية جداً (25% أبيض) + تمويه قوي */
+    .modal-panel {
+      width:100%; max-width:720px; border-radius: 16px;
+      background: rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+      padding: 24px; position: relative;
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    @media (max-width:640px){ .modal-panel { padding:18px; border-radius:14px; max-width:94%; } }
+
+    /* الخانات: بيضاء بنسبة 80% لتبرز عن الخلفية الزجاجية */
+    .modal-panel input,
+    .modal-panel select,
+    .modal-panel textarea {
+      background: rgba(255, 255, 255, 0.80);
+      color: #0f172a;
+      border: 1px solid rgba(255,255,255,0.4);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      padding: 11px 14px; border-radius: 10px; width: 100%; outline: none;
+      font-weight: 600; transition: all 0.2s ease;
+    }
+
+    .modal-panel input:focus, .modal-panel select:focus, .modal-panel textarea:focus {
+        background: #ffffff;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+    }
+
+    .modal-panel label {
+      color: #0f172a;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: block;
+      font-size: 0.95rem;
+      text-shadow: none;
+    }
+
+    .modal-panel h2 {
+        font-weight: 900; font-size: 1.75rem; margin-bottom: 0.5rem;
+        color: #0f172a;
+        text-shadow: none;
+    }
+
+    .modal-panel p#bookingDesc {
+      color: #1e293b;
+      font-weight: 600;
+      text-shadow: none;
+    }
+
+    .modal-close {
+        position: absolute; top:16px; left:16px;
+        background: rgba(255,255,255,0.7); border-radius: 50%; width: 36px; height: 36px;
+        display:flex; align-items:center; justify-content:center;
+        border:none; cursor:pointer; font-size:18px; color:#334155;
+        transition: all 0.2s;
+    }
+    .modal-close:hover { background: #ffffff; color: #000; }
+
+    .price-card { border-radius:12px; padding:18px; box-shadow: 0 8px 30px rgba(2,6,23,0.06); border:1px solid rgba(2,6,23,0.04); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    .price-badge { background:var(--primary); color:#fff; padding:6px 10px; border-radius:999px; font-weight:700; font-size:0.95rem; display:inline-block; }
+
+    .price-card.economy { background: linear-gradient(180deg, #ffffff 0%, #ffffff 100%); color: var(--dark); }
+    .price-card.standard { background: linear-gradient(180deg, #d7f1ff 0%, rgba(14,165,233,0.24) 55%); color: var(--dark); border-color: rgba(14,165,233,0.12); }
+    .price-card.premium { background: linear-gradient(180deg, #4fc3f7 0%, rgba(3,107,154,0.50) 100%); color: #053046; border-color: rgba(3,107,154,0.12); }
+    .price-card.premium .price-note { color: rgba(0,0,0,0.65); }
+    .price-card.premium .price-value { color: #042a38; }
+
+    .price-card.active-package { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(14,165,233,0.12); border-color: rgba(14,165,233,0.18); }
+
+    .pricing-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; border-bottom:1px dashed rgba(2,6,23,0.04); }
+    .pricing-row:last-child { border-bottom: none; }
+
+    .price-value { font-weight:800; font-size:1.25rem; color:var(--dark); }
+    .price-note { color:#475569; font-size:0.95rem; }
+
+    .sr-only { position: absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+    .hero-title { text-wrap: balance; }
+    .hero-sub-wrap { min-height:1.6rem; display:flex; align-items:center; justify-content:center; }
+    .hero-subtitle { color: #f1f5f9; text-shadow: 0 6px 18px rgba(2,6,23,0.35); opacity:0; transition: opacity .5s ease; }
+    .hero-subtitle.show { opacity:1; }
+
+    @media (max-width:640px){
+      .hero-title { font-size: 1.375rem; line-height:1.15; }
+      .hero-subtitle { font-size: 0.95rem; }
+      .hero-sub-wrap { min-height:1.8rem; padding-left:6px; padding-right:6px; }
+      .relative.z-10.flex { padding-left:12px; padding-right:12px; }
+    }
+
+    .packages-mobile-list { display:none; }
+    @media (max-width:767px){
+      .packages-mobile-list { display:flex; gap:8px; justify-content:center; align-items:center; flex-wrap:nowrap; padding:0 8px; }
+      .packages-mobile-list button { flex:1 1 auto; min-width:0; white-space:nowrap; border:1px solid rgba(2,6,23,0.06); background:#fff; color:var(--dark); font-weight:700; padding:8px 10px; border-radius:9999px; }
+      .packages-mobile-list button.active-mobile { background:var(--primary); color:#fff; border-color:transparent; box-shadow: 0 8px 20px rgba(14,165,233,0.12); }
+      .price-card.mobile-hidden { display:none; }
+    }
+
+    .floating-booking .booking-text { display:inline-block; transform-origin:center; transition: transform .35s ease, opacity .25s ease; }
+    .floating-booking.closed .booking-text { transform: scaleX(0); opacity:0; }
+
+    /* ========================================================= */
+    /* قواعد CSS الجديدة لـ "لماذا كلين دي؟" (تعديل طلب المستخدم) */
+    /* ========================================================= */
+    .why-card-main {
+      transition: opacity 0.4s ease;
+      opacity: 1;
+      border: 1px solid rgba(2,6,23,0.08); /* حدود خفيفة على خلفية فاتحة */
+      will-change: opacity;
+    }
+    .why-card-main.fade-out {
+      opacity: 0;
+    }
+
+    /* تصميم البطاقات المصغرة للتبديل */
+    .why-mini-card {
+      padding: 12px 6px;
+      border-radius: 10px;
+      background: #fff; /* خلفية بيضاء */
+      color: var(--dark);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border: 2px solid transparent;
+      box-shadow: 0 4px 15px rgba(2,6,23,0.05);
+      position: relative;
+    }
+    .why-mini-card:hover {
+        transform: translateY(-2px);
+        background: #fcfcfc;
+    }
+    /* جعل الحدود باللون الأساسي لبطاقة التبديل النشطة */
+    .why-mini-card.active-mini {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(14,165,233,0.15);
+      background: #fff;
+    }
+    .why-mini-card h4 {
+        color: var(--dark);
+    }
+    .why-mini-card .mini-icon {
+      background: var(--primary);
+    }
+    .why-mini-card.active-mini .mini-icon {
+      background: var(--sky-dark);
+    }
+
+    /* لضمان التخطيط على الجوال */
+    #whySwitchingList {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+    }
+    @media (max-width: 767px) {
+        #whySwitchingList {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+        /* إزالة قواعد الجوال المعقدة التي لم تعد مستخدمة للبطاقات المصغرة */
+    }
+
+    /* إزالة قواعد why-card القديمة التي لم تعد مستخدمة */
+    /* .why-card لم تعد مستخدمة */
+
+    /* ========================================================= */
+    /* العروض الديناميكية — تدار بالكامل من لوحة التحكم */
+    /* ========================================================= */
+    #heroOffersContainer, #offers { display:none; }
+    #heroOffersContainer.has-offers, #offers.has-offers { display:block; }
+    .hero-offer-wrap { padding: 24px 16px; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); }
+    .hero-offer { position:relative; max-width:1152px; min-height:185px; margin:0 auto; overflow:hidden; border-radius:18px; background:#075985; box-shadow:0 18px 45px rgba(3,105,161,.2); }
+    .hero-offer-image { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .hero-offer-overlay { position:absolute; inset:0; background:linear-gradient(90deg,rgba(2,6,23,.82) 0%,rgba(2,6,23,.5) 48%,rgba(2,6,23,.08) 100%); }
+    .hero-offer-content { position:relative; z-index:1; display:flex; min-height:185px; flex-direction:column; align-items:flex-start; justify-content:center; max-width:580px; padding:28px 34px; color:#fff; text-align:right; }
+    .hero-offer-badge, .public-offer-badge { display:inline-block; margin-bottom:9px; padding:4px 10px; border-radius:999px; color:#075985; background:#fff; font-size:.78rem; font-weight:800; }
+    .hero-offer-title { margin:0; font-size:clamp(1.35rem,3vw,2rem); font-weight:900; line-height:1.4; }
+    .hero-offer-subtitle { margin:7px 0 16px; color:rgba(255,255,255,.93); font-size:.95rem; line-height:1.85; }
+    .hero-offer-button, .public-offer-button { border:0; border-radius:999px; padding:10px 17px; color:#075985; background:#fff; box-shadow:0 8px 20px rgba(2,6,23,.18); font-family:inherit; font-size:.88rem; font-weight:900; transition:transform .16s,background .16s; }
+    .hero-offer-button:hover, .public-offer-button:hover { transform:translateY(-2px); background:#e0f2fe; }
+    .public-offers-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+    .public-offer-card { overflow:hidden; border:1px solid rgba(14,165,233,.13); border-radius:18px; background:#fff; box-shadow:0 12px 32px rgba(15,23,42,.07); transition:transform .22s,box-shadow .22s; }
+    .public-offer-card:hover { transform:translateY(-6px); box-shadow:0 20px 40px rgba(3,105,161,.14); }
+    .public-offer-image-wrap { position:relative; height:205px; overflow:hidden; background:linear-gradient(135deg,#036b9a,#38bdf8); }
+    .public-offer-image-wrap img { width:100%; height:100%; display:block; object-fit:cover; transition:transform .35s ease; }
+    .public-offer-card:hover .public-offer-image-wrap img { transform:scale(1.05); }
+    .public-offer-image-wrap::after { position:absolute; inset:0; content:""; background:linear-gradient(180deg,transparent 35%,rgba(2,6,23,.48)); pointer-events:none; }
+    .public-offer-badge { position:absolute; z-index:1; top:13px; right:13px; }
+    .public-offer-body { padding:18px; text-align:right; }
+    .public-offer-title { margin:0 0 7px; color:#0f172a; font-size:1.2rem; font-weight:900; line-height:1.5; }
+    .public-offer-description { min-height:50px; margin:0 0 15px; color:#475569; font-size:.87rem; line-height:1.85; }
+    .public-offer-button { color:#fff; background:#0ea5e9; box-shadow:none; }
+    .public-offer-button:hover { color:#fff; background:#036b9a; }
+    @media(max-width:767px){
+      .hero-offer-wrap { padding:16px 12px; }
+      .hero-offer, .hero-offer-content { min-height:210px; }
+      .hero-offer-content { padding:22px; }
+      .hero-offer-overlay { background:linear-gradient(90deg,rgba(2,6,23,.84),rgba(2,6,23,.36)); }
+      .public-offers-grid { grid-template-columns:1fr; gap:14px; }
+      .public-offer-image-wrap { height:190px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <button aria-label="الحجز" class="floating-btn floating-booking" id="floatingBookingBtn">
+    <span class="booking-text">الحجز</span>
+  </button>
+
+  <a href="https://wa.me/966503700676?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D9%88%D8%A8%D8%B1%D9%83%D8%A7%D8%AA%D9%87%20%E2%9C%A8%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%AA%D9%86%D8%B8%D9%8A%D9%81%D8%8C%20%D9%88%D8%A3%D8%AA%D8%B7%D9%84%D8%B9%20%D9%84%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D9%88%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9.%0A%D8%B4%D9%83%D8%B1%D8%A7%D9%8B%20%D9%84%D9%83%D9%85." target="_blank" rel="noopener" aria-label="تواصل معنا عبر واتساب" class="floating-btn floating-whatsapp" id="floatingWhatsappBtn" data-wa-keep>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" style="width:20px;height:20px;">
+      <path d="M16 0C7.164 0 0 6.832 0 15.264c0 2.688.736 5.2 2.016 7.44L0 32l9.472-2.496c1.92.528 3.936.8 6.048.8 8.832 0 16-6.832 16-15.264S24.832 0 16 0z"/>
+    </svg>
+  </a>
+
+  <header id="siteHeader" class="fixed top-0 left-0 w-full z-50 initial-gradient">
+    <div class="max-w-6xl mx-auto flex items-center justify-between px-4 header-inner">
+      <div class="flex items-center gap-4">
+        <div class="brand text-primary font-bold text-lg cursor-pointer" onclick="scrollToTop()">كلين دي</div>
+      </div>
+
+      <nav class="nav-scroll" id="mainNav" aria-label="رابط الأقسام">
+        <a href="#offers" class="nav-pill nav-link" data-target="offers" aria-label="العروض"><span class="nav-icon">🎁</span><span class="nav-label">العروض</span></a>
+        <a href="#services" class="nav-pill nav-link" data-target="services" aria-label="الخدمات"><span class="nav-icon">🧹</span><span class="nav-label">الخدمات</span></a>
+        <a href="#pricing" class="nav-pill nav-link" data-target="pricing" aria-label="الأسعار"><span class="nav-icon">🏷️</span><span class="nav-label">الأسعار</span></a>
+        <a href="#why-choose-us" class="nav-pill nav-link" data-target="why-choose-us" aria-label="مميزاتنا"><span class="nav-icon">⭐</span><span class="nav-label">مميزاتنا</span></a>
+        <a href="#about" class="nav-pill nav-link" data-target="about" aria-label="من نحن"><span class="nav-icon">ℹ️</span><span class="nav-label">من نحن</span></a>
+        <a href="#contact" class="nav-pill nav-link" data-target="contact" aria-label="التواصل"><span class="nav-icon">📞</span><span class="nav-label">التواصل</span></a>
+        <a href="blog.html" class="nav-pill" aria-label="المدونة"><span class="nav-icon">📰</span><span class="nav-label">المدونة</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="header-spacer" id="headerSpacer"></div>
+
+  <nav id="floatingNav" class="floating-nav" aria-label="التنقل السريع العائم">
+    <a href="#offers" class="floating-pill nav-link" data-target="offers" aria-label="العروض"><span class="nav-icon">🎁</span><span class="nav-label">العروض</span></a>
+    <a href="#services" class="floating-pill nav-link" data-target="services" aria-label="الخدمات"><span class="nav-icon">🧹</span><span class="nav-label">الخدمات</span></a>
+    <a href="#pricing" class="floating-pill nav-link" data-target="pricing" aria-label="الأسعار"><span class="nav-icon">🏷️</span><span class="nav-label">الأسعار</span></a>
+    <a href="#why-choose-us" class="floating-pill nav-link" data-target="why-choose-us" aria-label="مميزاتنا"><span class="nav-icon">⭐</span><span class="nav-label">مميزاتنا</span></a>
+    <a href="#about" class="floating-pill nav-link" data-target="about" aria-label="من نحن"><span class="nav-icon">ℹ️</span><span class="nav-label">من نحن</span></a>
+    <a href="#contact" class="floating-pill nav-link" data-target="contact" aria-label="التواصل"><span class="nav-icon">📞</span><span class="nav-label">التواصل</span></a>
+    <a href="blog.html" class="floating-pill" aria-label="المدونة"><span class="nav-icon">📰</span><span class="nav-label">المدونة</span></a>
+  </nav>
+
+  <section id="hero-section" class="relative h-[80vh] bg-cover bg-center bg-no-repeat" style="background-image:url('./header.jpg');">
+    <div class="absolute inset-0 bg-black/40"></div>
+    <div class="relative z-10 flex flex-col items-center justify-center h-full text-center text-white px-4">
+      <h1 class="hero-title text-4xl md:text-5xl font-extrabold mb-4 leading-tight">كلين دي في خدمتك يومياً</h1>
+
+      <div class="hero-sub-wrap mb-4">
+        <p id="heroSubtitle" class="hero-subtitle text-lg md:text-xl">نظافة احترافية بمعايير الشركات الكبرى</p>
+      </div>
+
+      <div class="hero-actions">
+        <button id="heroBookingBtn" class="px-6 py-3 bg-white text-primary font-bold rounded-full hover:bg-slate-100 transition">احجز الآن</button>
+        <a id="heroWhatsappBtn" class="wa-cta" href="https://wa.me/966503700676?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D9%88%D8%A8%D8%B1%D9%83%D8%A7%D8%AA%D9%87%20%E2%9C%A8%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%AA%D9%86%D8%B8%D9%8A%D9%81%D8%8C%20%D9%88%D8%A3%D8%AA%D8%B7%D9%84%D8%B9%20%D9%84%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D9%88%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9.%0A%D8%B4%D9%83%D8%B1%D8%A7%D9%8B%20%D9%84%D9%83%D9%85." target="_blank" rel="noopener" aria-label="تواصل معنا عبر واتساب" data-wa-keep><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.71 14.16c-.24.68-1.19 1.24-1.95 1.4-.52.11-1.19.2-3.46-.74-2.9-1.2-4.77-4.14-4.92-4.33-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .55.01.18.01.42-.07.65.5.24.58.81 2 .88 2.15.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.16-.29.36-.42.48-.14.13-.28.28-.12.55.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.27.14.43.12.59-.07.16-.19.68-.79.86-1.06.18-.27.36-.22.6-.13.24.09 1.53.72 1.79.85.26.13.43.19.5.3.07.11.07.62-.17 1.3z"/></svg><span>تواصل معنا واتساب</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="heroOffersContainer" class="hero-offer-wrap" aria-label="عرض مميز">
+    <div id="heroOffersArea"></div>
+  </section>
+
+  <section id="offers" class="py-20 bg-white px-4" aria-labelledby="offersTitle">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-10"><span class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-sm font-bold mb-3">فرص مميزة</span><h2 id="offersTitle" class="text-3xl font-bold mb-3">عروض كلين دي</h2><p class="text-gray-600">اختر العرض المناسب لك واحجزه مباشرة.</p></div>
+      <div id="publicOffersArea" class="public-offers-grid"></div>
+    </div>
+  </section>
+
+  <section id="services" class="py-20 bg-silver px-4">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-10">خدماتنا</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div id="card1" class="service-card relative rounded-xl overflow-hidden h-64 shadow" onclick="openBooking('تنظيف شامل')" style="background-image:url('./cleaning1.jpg'); background-size:cover; background-position:center;">
+          <div class="absolute inset-0 bg-black/45 z-10"></div>
+          <div class="relative z-20 flex flex-col items-center justify-center h-full text-white text-center px-4">
+            <h3 class="text-2xl font-semibold mb-2">تنظيف المنازل بعد البناء</h3>
+            <ul class="text-sm space-y-1">
+              <li>إزالة بقايا البناء والغبار</li>
+              <li>تنظيف الأرضيات والنوافذ</li>
+              <li>تنظيم ومسح شامل</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="card2" class="service-card relative rounded-xl overflow-hidden h-64 shadow" onclick="openBooking('تنظيف شامل')" style="background-image:url('./cleaning2.jpg'); background-size:cover; background-position:center;">
+          <div class="absolute inset-0 bg-black/45 z-10"></div>
+          <div class="relative z-20 flex flex-col items-center justify-center h-full text-white text-center px-4">
+            <h3 class="text-2xl font-semibold mb-2">تنظيف المكاتب</h3>
+            <ul class="text-sm space-y-1">
+              <li>تنظيف الأسطح والأجهزة</li>
+              <li>كنس ومسح وتنظيف الكنب</li>
+              <li>تنظيف الممرات والمرافق</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="card3" class="service-card relative rounded-xl overflow-hidden h-64 shadow" onclick="openBooking('تنظيف أثاث وسجاد')" style="background-image:url('./cleaning3.jpg'); background-size:cover; background-position:center;">
+          <div class="absolute inset-0 bg-black/45 z-10"></div>
+          <div class="relative z-20 flex flex-col items-center justify-center h-full text-white text-center px-4">
+            <h3 class="text-2xl font-semibold mb-2">تنظيف الأثاث والسجاد</h3>
+            <ul class="text-sm space-y-1">
+              <li>تنظيف الكنب والمجالس</li>
+              <li>تنظيف السجاد والموكيت</li>
+              <li>تنظيف الستائر والفرش</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="py-16 bg-white px-4">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-6">احسب سعر خدمتك</h2>
+      <p class="text-center text-gray-600 mb-8">اختر نوع الخدمة والمساحة للحصول على سعر إرشادي</p>
+
+      <div class="packages-mobile-list mb-6 md:hidden" id="packagesMobile">
+        <button type="button" id="btn-economy" class="px-3 py-2 text-sm font-semibold" onclick="userSelectPackage('card-economy')">اقتصادية</button>
+        <button type="button" id="btn-standard" class="px-3 py-2 text-sm font-semibold" onclick="userSelectPackage('card-standard')">متوسطة</button>
+        <button type="button" id="btn-premium" class="px-3 py-2 text-sm font-semibold" onclick="userSelectPackage('card-premium')">متقدمة</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div id="card-economy" class="price-card economy mobile-hidden">
+          <div class="mb-3"><span class="price-badge">باقة اقتصادية</span></div>
+          <p class="text-gray-600 mb-4">مثالية للمساحات الصغيرة أو التنظيف السريع</p>
+          <div class="pricing-row">
+            <div>
+              <div class="price-note">سعر تقريبي لغرفة</div>
+              <div class="price-value">140 ر.س</div>
+            </div>
+            <div class="text-right">
+              <div class="price-note">مدة تقريبية</div>
+              <div>حتى 2 ساعة</div>
+            </div>
+          </div>
+          <ul class="text-sm text-gray-600 space-y-1 my-4">
+            <li>كنس ومسح؛ تنظيف الأسطح</li>
+            <li>ترتيب عام</li>
+          </ul>
+          <button class="w-full bg-primary text-white py-2 rounded-md" onclick="openBooking('تنظيف سريع')">احجز هذه الباقة</button>
+        </div>
+
+        <div id="card-standard" class="price-card standard mobile-hidden">
+          <div class="mb-3"><span class="price-badge">باقة متوسطة</span></div>
+          <p class="text-gray-600 mb-4">مناسبة للمنازل متوسطة الحجم</p>
+          <div class="pricing-row">
+            <div>
+              <div class="price-note">سعر تقريبي لغرفة</div>
+              <div class="price-value">300 ر.س</div>
+            </div>
+            <div class="text-right">
+              <div class="price-note">مدة تقريبية</div>
+              <div>حتى 4 ساعات</div>
+            </div>
+          </div>
+          <ul class="text-sm text-gray-600 space-y-1 my-4">
+            <li>تنظيف عميق للأسطح والأثاث</li>
+            <li>تنظيف سجاد/موكيت (أساسي)</li>
+          </ul>
+          <button class="w-full bg-primary text-white py-2 rounded-md" onclick="openBooking('تنظيف شامل')">احجز هذه الباقة</button>
+        </div>
+
+        <div id="card-premium" class="price-card premium mobile-hidden">
+          <div class="mb-3"><span class="price-badge">باقة متقدمة</span></div>
+          <p class="text-gray-100 mb-4">خدمات مخصّصة للمواقع التي تحتاج معدات خاصة</p>
+          <div class="pricing-row">
+            <div>
+              <div class="price-note">سعر تقريبي</div>
+              <div class="price-value">من 600 ر.س</div>
+            </div>
+            <div class="text-right">
+              <div class="price-note">مدة تقريبية</div>
+              <div>حسب الحجم</div>
+            </div>
+          </div>
+          <ul class="text-sm text-gray-100 space-y-1 my-4">
+            <li>إزالة مخلفات البناء؛ تنظيف شامل</li>
+            <li>معدات وتنظيف عميق</li>
+          </ul>
+          <button class="w-full bg-primary text-white py-2 rounded-md" onclick="openBooking('تنظيف بعد البناء')">احجز هذه الباقة</button>
+        </div>
+      </div>
+
+      <div class="bg-silver p-6 rounded-lg">
+        <h4 class="text-lg font-semibold mb-3">حاسبة سريعة للسعر</h4>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="block mb-2 font-semibold text-gray-700">نوع الخدمة</label>
+            <select id="calc_service" class="w-full border border-gray-300 rounded px-3 py-2">
+              <option value="تنظيف سريع">تنظيف سريع</option>
+              <option value="تنظيف شامل">تنظيف شامل</option>
+              <option value="تنظيف بعد البناء">تنظيف بعد البناء</option>
+            </select>
+          </div>
+          <div>
+            <label class="block mb-2 font-semibold text-gray-700">المساحة (م²)</label>
+            <input id="calc_area" type="number" min="10" value="50" class="w-full border border-gray-300 rounded px-3 py-2" />
+          </div>
+          <div class="flex items-end">
+            <button onclick="calculatePrice()" class="w-full bg-primary text-white py-2 rounded-md">احسب السعر</button>
+          </div>
+        </div>
+
+        <div id="calcResult" class="mt-4 text-right text-lg font-bold text-dark"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why-choose-us" class="py-20 bg-silver px-4">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-12">لماذا كلين دي؟</h2>
+
+      <div id="activeWhyCardContainer" class="bg-white rounded-lg shadow-2xl p-6 md:p-8 mb-6 relative min-h-[250px] why-card-main text-dark text-right">
+          </div>
+
+      <div id="whySwitchingList" class="grid grid-cols-4 gap-4 md:gap-6 text-center pt-4">
+          </div>
+
+    </div>
+  </section>
+
+  <section id="about" class="py-20 bg-white px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-3xl font-bold mb-6">من نحن</h2>
+      <div class="text-lg text-gray-700 space-y-4 leading-relaxed">
+        <p>كلين دي شركة تنظيف احترافية تعمل داخل المملكة العربية السعودية لتقديم خدمات تنظيف شاملة بجودة عالية ومعايير أمان صارمة.</p>
+        <p>نؤمن أن النظافة تجربة متكاملة تبدأ من التخطيط والتنظيم ثم التنفيذ الدقيق، لذلك نستخدم أدوات متطورة ومواد آمنة لضمان بيئة سليمة لعملائنا.</p>
+        <p><strong>نفتخر بتقديم خدماتنا من خلال طاقم فلبيني ملتزم ومؤهل لتقديم أعلى معايير النظافة</strong></p>
+        <p>فريقنا محترف ومدرّب على بروتوكولات النظافة الحديثة وخدمة العملاء، ونحن نتابع الطلب خطوة بخطوة حتى الوصول لرضا العميل التام.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-16 bg-silver px-4">
+    <div class="max-w-3xl mx-auto text-center text-lg text-gray-700 space-y-3">
+      <p class="flex items-center justify-center gap-2">
+        <span>رقم الجوال:</span>
+        <a href="tel:966503700676" class="text-primary hover:underline">966503700676</a>
+        <a href="https://wa.me/966503700676" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب" style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:9999px;background:#25D366;flex-shrink:0;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#ffffff" style="width:14px;height:14px;">
+            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.71 14.16c-.24.68-1.19 1.24-1.95 1.4-.52.11-1.19.2-3.46-.74-2.9-1.2-4.77-4.14-4.92-4.33-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .55.01.18.01.42-.07.65.5.24.58.81 2 .88 2.15.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.16-.29.36-.42.48-.14.13-.28.28-.12.55.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.27.14.43.12.59-.07.16-.19.68-.79.86-1.06.18-.27.36-.22.6-.13.24.09 1.53.72 1.79.85.26.13.43.19.5.3.07.11.07.62-.17 1.3z"/>
+          </svg>
+        </a>
+      </p>
+      <p class="flex items-center justify-center gap-2">
+        <span>الرقم الموحد:</span>
+        <a id="secondPhoneLink" href="tel:966920018591" class="text-primary hover:underline">966920018591</a>
+        <a id="secondWhatsappLink" href="https://wa.me/966920018591" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب" style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:9999px;background:#25D366;flex-shrink:0;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#ffffff" style="width:14px;height:14px;">
+            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.71 14.16c-.24.68-1.19 1.24-1.95 1.4-.52.11-1.19.2-3.46-.74-2.9-1.2-4.77-4.14-4.92-4.33-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .55.01.18.01.42-.07.65.5.24.58.81 2 .88 2.15.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.16-.29.36-.42.48-.14.13-.28.28-.12.55.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.27.14.43.12.59-.07.16-.19.68-.79.86-1.06.18-.27.36-.22.6-.13.24.09 1.53.72 1.79.85.26.13.43.19.5.3.07.11.07.62-.17 1.3z"/>
+          </svg>
+        </a>
+      </p>
+      <p>البريد الإلكتروني: <a href="mailto:info@cleanday.sa" class="text-primary hover:underline">info@cleanday.sa</a></p>
+      <p>الموقع: الرياض، المملكة العربية السعودية</p>
+      <p>واتساب: <a href="https://wa.me/966503700676" target="_blank" class="text-green-600 hover:underline">اضغط هنا للتواصل</a></p>
+    </div>
+  </section>
+
+
+  <div id="bookingModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bookingTitle" aria-hidden="true">
+    <div class="modal-panel" role="document" aria-describedby="bookingDesc">
+      <button class="modal-close" id="modalCloseBtn" aria-label="إغلاق">✕</button>
+
+      <h2 id="bookingTitle" class="text-center">طلب حجز موعد</h2>
+      <div class="text-center mb-6">
+        <p id="bookingDesc">يرجى تعبئة التفاصيل وسيتم تأكيد الموعد عبر واتساب</p>
+      </div>
+
+      <form id="modalBookingForm" class="space-y-4" onsubmit="sendModalToWhatsApp(event)">
+        <div>
+          <label>الاسم</label>
+          <input id="modal_name" name="name" type="text" required />
+        </div>
+
+        <div>
+          <label>رقم الجوال</label>
+          <input id="modal_phone" name="phone" type="tel" required
+            pattern="05[0-9]{8}"
+            maxlength="10"
+            placeholder="05xxxxxxxx"
+            title="يجب أن يبدأ الرقم بـ 05 وأن يتكون من 10 أرقام"
+          />
+        </div>
+
+        <div>
+          <label>نوع التنظيف</label>
+          <select id="modal_service_type" name="service_type" required class="">
+            <option value="">اختر نوع التنظيف</option>
+            <option>تنظيف سريع</option>
+            <option>تنظيف شامل</option>
+            <option>تنظيف بعد البناء</option>
+            <option>تنظيف أثاث وسجاد</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+           <div>
+            <label>المدينة</label>
+            <select id="modal_city" name="city" required>
+              <option value="الرياض">الرياض</option>
+            </select>
+          </div>
+        <div>
+  <label>الحي</label>
+  <select id="modal_district" name="district">
+    <option value="">اختر الحي</option>
+
+    <optgroup label="شمال الرياض">
+      <option>الملقا</option><option>العقيق</option><option>الصحافة</option><option>النرجس</option>
+      <option>الياسمين</option><option>الفلاح</option><option>الندى</option><option>التعاون</option>
+      <option>الربيع</option><option>المصيف</option><option>المروج</option><option>النفل</option>
+      <option>الغدير</option><option>حطين</option><option>القيروان</option><option>العارض</option>
+    </optgroup>
+
+    <optgroup label="شرق الرياض">
+      <option>الرمال</option><option>الجنادرية</option><option>اليرموك</option><option>الريان</option>
+      <option>الروضة</option><option>النهضة</option><option>القدس</option><option>الروابي</option>
+      <option>الشهداء</option><option>السلام</option><option>أشبيلية</option><option>غرناطة</option>
+      <option>الملك فيصل</option><option>الخليج</option><option>المونسية</option><option>النظيم</option>
+      <option>السعادة</option>
+    </optgroup>
+
+    <optgroup label="غرب الرياض">
+      <option>عرقة</option><option>لبن</option><option>الدرعية</option><option>السفارات</option>
+      <option>الخزامى</option><option>وادي حنيفة</option><option>طويق</option><option>ظهرة لبن</option>
+      <option>المهدية</option><option>البديعة</option><option>ظهرة البديعة</option><option>السويدي الغربي</option>
+      <option>العوالي</option><option>نمار</option>
+    </optgroup>
+
+    <optgroup label="جنوب الرياض">
+      <option>المنصورة</option><option>السويدي</option><option>الشفا</option><option>بدر</option>
+      <option>العزيزية</option><option>الدار البيضاء</option><option>الحاير</option><option>الفيحاء</option>
+      <option>منفوحة</option><option>غبيراء</option><option>المروة</option><option>الحزم</option>
+      <option>المصانع</option>
+    </optgroup>
+
+    <optgroup label="وسط الرياض">
+      <option>العليا</option><option>السليمانية</option><option>الملز</option><option>الوزارات</option>
+      <option>المربع</option><option>المرقب</option><option>البطحاء</option><option>الفيصلية</option>
+      <option>أم الحمام</option><option>المعذر</option><option>الناصرية</option><option>الصالحية</option>
+      <option>الشميسي</option>
+    </optgroup>
+
+    <option value="حي آخر">حي آخر (يرجى التحديد في الملاحظات)</option>
+  </select>
+</div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label>تاريخ الخدمة</label>
+            <input id="modal_date_only" name="date_only" type="date" required />
+          </div>
+          <div>
+            <label>الوقت المفضل</label>
+            <select id="modal_time_slot" name="time_slot" required>
+             <option value="">اختر الوقت</option>
+             <option value="11:00 صباحاً">11:00 صباحاً</option>
+             <option value="12:00 مساءً">12:00 مساءً</option>
+             <option value="01:00 مساءً">01:00 مساءً</option>
+             <option value="02:00 مساءً">02:00 مساءً</option>
+             <option value="03:00 مساءً">03:00 مساءً</option>
+             <option value="04:00 مساءً">04:00 مساءً</option>
+             <option value="05:00 مساءً">05:00 مساءً</option>
+             <option value="06:00 مساءً">06:00 مساءً</option>
+             <option value="07:00 مساءً">07:00 مساءً</option>
+             <option value="08:00 مساءً">08:00 مساءً</option>
+            <option value="09:00 مساءً">09:00 مساءً</option>
+          </select>
+          </div>
+        </div>
+
+        <div>
+          <label>تفاصيل التنظيف (أثاث، سجاد، عدد غرف..)</label>
+          <textarea id="modal_notes" name="notes" rows="3" placeholder="مثال: غسيل كنب 5 مقاعد، سجاد 3*4، تنظيف غرفة نوم..."></textarea>
+        </div>
+
+        <div>
+          <label>رابط الموقع من خرائط Google (اختياري)</label>
+          <input id="modal_maplink" name="maplink" type="url" placeholder="https://maps.google.com/..." />
+        </div>
+
+        <div>
+          <label>رمز الكوبون (اختياري)</label>
+          <input id="modal_coupon" name="coupon_code" type="text" placeholder="أدخل رمز الكوبون إذا توفر" />
+        </div>
+        <input type="hidden" id="selectedPackage" name="package" value="">
+
+        <div id="formStatusMessage" style="display: none;" class="p-3 mb-4 text-sm font-semibold rounded text-center" role="alert">
+        </div>
+
+        <div class="flex gap-3 pt-2">
+          <button type="submit" class="flex-1 bg-primary text-white py-3 rounded-full hover:bg-sky-700 transition font-semibold shadow-lg transform hover:-translate-y-0.5">إرسال طلب الحجز</button>
+          <button type="button" class="flex-1 bg-gray-100 text-dark py-3 rounded-full hover:bg-gray-200 transition font-semibold" id="modalCancelBtn">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <footer class="py-8 text-center text-sm text-gray-500">
+    ©️ <span id="year"></span> كلين دي. جميع الحقوق محفوظة.
+  </footer>
+
+  <script>
+    // ===================================================================================================
+    // 🛑 الرابط النهائي والمُحدث لسكربت جوجل الخاص بك (Web app URL)
+    // ===================================================================================================
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwlWUc_WKbIo8AsHlHswk9i-Yfvw7G-ge2idJTrkXgPBR911jCZyNV2oqL6uDKoMmPi/exec';
+    // ===================================================================================================
+
+
+
+    // ===================================================================================================
+    // العروض العامة: تجلب فقط العروض النشطة وفي فترة ظهورها المحددة من لوحة التحكم.
+    // ===================================================================================================
+    function escapeOfferHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, function(char) {
+        return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#039;' }[char];
+      });
+    }
+
+    function createOfferButton(offer) {
+      const button = document.createElement('button');
+      button.className = 'public-offer-button';
+      button.type = 'button';
+      button.textContent = offer.cta_text || 'احجز العرض الآن';
+      button.addEventListener('click', function() { openBooking(offer.cta_service || 'تنظيف شامل'); });
+      return button;
+    }
+
+    function renderHeroOffer(offers) {
+      const container = document.getElementById('heroOffersContainer');
+      const area = document.getElementById('heroOffersArea');
+      const offer = offers && offers[0];
+      if (!offer) { container.classList.remove('has-offers'); area.innerHTML = ''; return; }
+      const image = offer.image_url ? '<img class="hero-offer-image" src="' + escapeOfferHtml(offer.image_url) + '" alt="' + escapeOfferHtml(offer.title) + '">' : '';
+      const badge = offer.badge ? '<span class="hero-offer-badge">' + escapeOfferHtml(offer.badge) + '</span>' : '';
+      area.innerHTML = '<article class="hero-offer">' + image + '<div class="hero-offer-overlay"></div><div class="hero-offer-content">' + badge + '<h2 class="hero-offer-title">' + escapeOfferHtml(offer.title) + '</h2><p class="hero-offer-subtitle">' + escapeOfferHtml(offer.subtitle || '') + '</p></div></article>';
+      var content = area.querySelector('.hero-offer-content');
+      content.appendChild(createOfferButton(offer));
+      container.classList.add('has-offers');
+    }
+
+    function renderOffersSection(offers) {
+      const section = document.getElementById('offers');
+      const area = document.getElementById('publicOffersArea');
+      if (!offers || !offers.length) { section.classList.remove('has-offers'); area.innerHTML = ''; return; }
+      area.innerHTML = offers.map(function(offer) {
+        const image = offer.image_url ? '<img src="' + escapeOfferHtml(offer.image_url) + '" alt="' + escapeOfferHtml(offer.title) + '" loading="lazy">' : '';
+        const badge = offer.badge ? '<span class="public-offer-badge">' + escapeOfferHtml(offer.badge) + '</span>' : '';
+        return '<article class="public-offer-card"><div class="public-offer-image-wrap">' + image + badge + '</div><div class="public-offer-body"><h3 class="public-offer-title">' + escapeOfferHtml(offer.title) + '</h3><p class="public-offer-description">' + escapeOfferHtml(offer.subtitle || '') + '</p><div data-offer-button="' + escapeOfferHtml(offer.id) + '"></div></div></article>';
+      }).join('');
+      offers.forEach(function(offer) {
+        const target = area.querySelector('[data-offer-button="' + CSS.escape(String(offer.id)) + '"]');
+        if (target) target.appendChild(createOfferButton(offer));
+      });
+      section.classList.add('has-offers');
+    }
+
+    async function fetchPublicOffers(displayArea) {
+      const body = new URLSearchParams({ action: 'get_public_offers', display_area: displayArea });
+      const response = await fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: body, redirect: 'follow' });
+      const data = await response.json();
+      if (!data || data.status !== 'success') throw new Error(data && data.message ? data.message : 'تعذر جلب العروض');
+      return Array.isArray(data.offers) ? data.offers : [];
+    }
+
+    async function loadPublicOffers() {
+      try {
+        const results = await Promise.all([fetchPublicOffers('offers_section'), fetchPublicOffers('hero_banner')]);
+        renderOffersSection(results[0]);
+        renderHeroOffer(results[1]);
+      } catch (error) {
+        // لا يمنع تعذر تحميل العروض عمل نموذج الحجز أو بقية الصفحة.
+        console.warn('Offers could not be loaded:', error);
+      }
+    }
+
+
+    // التعديل: إضافة دالة scrollToTop
+    function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // دالة مساعدة لعرض رسائل الحالة (النجاح أو الخطأ) داخل النموذج
+    function showStatus(type, message) {
+        const statusEl = document.getElementById('formStatusMessage');
+        statusEl.style.display = 'block';
+
+        // إزالة الفئات السابقة
+        statusEl.classList.remove('bg-green-100', 'text-green-700', 'bg-red-100', 'text-red-700');
+        statusEl.style.display = 'block'; // Ensure it's visible
+
+        if (type === 'success') {
+            statusEl.classList.add('bg-green-100', 'text-green-700');
+            statusEl.innerHTML = `<strong>✅ نجاح:</strong> ${message}`;
+        } else {
+            statusEl.classList.add('bg-red-100', 'text-red-700');
+            statusEl.innerHTML = `<strong>❌ خطأ:</strong> ${message}`;
+        }
+    }
+
+
+    // تغيير صور البطاقات تلقائياً
+    (function(){
+      const images1 = ['./cleaning1.jpg','./cleaning1b.jpg','./cleaning1c.jpg'];
+      const images2 = ['./cleaning2.jpg','./cleaning2b.jpg','./cleaning2c.jpg'];
+      const images3 = ['./cleaning3.jpg','./cleaning3b.jpg','./cleaning3c.jpg'];
+      let i1=0,i2=0,i3=0;
+      const c1 = document.getElementById('card1');
+      const c2 = document.getElementById('card2');
+      const c3 = document.getElementById('card3');
+      if(c1) c1.style.backgroundImage = `url('${images1[0]}')`;
+      if(c2) c2.style.backgroundImage = `url('${images2[0]}')`;
+      if(c3) c3.style.backgroundImage = `url('${images3[0]}')`;
+
+      setInterval(()=> {
+        if(c1) { i1=(i1+1)%images1.length; c1.style.backgroundImage = `url('${images1[i1]}')`; }
+        if(c2) { i2=(i2+1)%images2.length; c2.style.backgroundImage = `url('${images2[i2]}')`; }
+        if(c3) { i3=(i3+1)%images3.length; c3.style.backgroundImage = `url('${images3[i3]}')`; }
+      }, 2200);
+    })();
+
+    // مودال: عناصر وسلوك
+    const bookingModal = document.getElementById('bookingModal');
+    const floatingBookingBtn = document.getElementById('floatingBookingBtn');
+    const heroBookingBtn = document.getElementById('heroBookingBtn');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+    const modalCancelBtn = document.getElementById('modalCancelBtn');
+    const selectedPackageInput = document.getElementById('selectedPackage');
+
+    function openBooking(packageName) {
+      if(packageName) {
+        selectedPackageInput.value = packageName;
+        const sel = document.getElementById('modal_service_type');
+        if(sel && Array.from(sel.options).some(o=>o.value===packageName)) sel.value = packageName;
+      } else {
+        selectedPackageInput.value = '';
+      }
+
+      // إخفاء رسالة الحالة عند فتح النموذج
+      const formStatusMessage = document.getElementById('formStatusMessage');
+      if (formStatusMessage) formStatusMessage.style.display = 'none';
+
+      const dateInput = document.getElementById('modal_date_only');
+      if(dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+      }
+
+      bookingModal.classList.add('show');
+      bookingModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      const first = document.getElementById('modal_name');
+      if(first) first.focus();
+    }
+
+    function closeBooking() {
+      bookingModal.classList.remove('show');
+      bookingModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    if(floatingBookingBtn) floatingBookingBtn.addEventListener('click', ()=> openBooking());
+    if(heroBookingBtn) heroBookingBtn.addEventListener('click', ()=> openBooking());
+
+    if(modalCloseBtn) modalCloseBtn.addEventListener('click', closeBooking);
+    if(modalCancelBtn) modalCancelBtn.addEventListener('click', closeBooking);
+
+    bookingModal.addEventListener('click', function(e){
+      if(e.target === bookingModal) {
+        closeBooking();
+      }
+    });
+
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && bookingModal.classList.contains('show')) closeBooking();
+    });
+
+    // ===================================================================================================
+    // 🛠️ دالة الإرسال المستعادة والمُصححة (تحويل مباشر بعد التأكيد من خادم جوجل)
+    // ===================================================================================================
+    function sendModalToWhatsApp(e){
+        e.preventDefault();
+
+        const submitBtn = document.querySelector('#modalBookingForm button[type="submit"]');
+        const formStatusMessage = document.getElementById('formStatusMessage');
+
+        // إخفاء الرسائل السابقة وإعداد الزر
+        formStatusMessage.style.display = 'none';
+        submitBtn.dataset.originalText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'جاري الإرسال... الرجاء الانتظار';
+
+
+        // 1. جمع البيانات والتحقق الإجباري
+        const name = document.getElementById('modal_name').value.trim();
+        const phone = document.getElementById('modal_phone').value.trim();
+        const cleanPhone = phone.replace(/\D/g,'');
+        const serviceType = document.getElementById('modal_service_type').value;
+        const dateOnly = document.getElementById('modal_date_only').value;
+        const timeSlot = document.getElementById('modal_time_slot').value;
+        const district = document.getElementById('modal_district').value;
+        const city = document.getElementById('modal_city').value;
+        const notesVal = document.getElementById('modal_notes').value.trim();
+        const maplink = document.getElementById('modal_maplink').value.trim();
+        const coupon_code = document.getElementById('modal_coupon').value.trim();
+        const pkg = document.getElementById('selectedPackage').value;
+
+        // 🛑 التعبير النمطي الجديد: يبدأ بـ 05 ويتكون من 10 أرقام
+        const phonePattern = /^05[0-9]{8}$/;
+
+        // التحقق من صحة النموذج بناءً على قواعد HTML
+        if (!e.target.checkValidity()) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = submitBtn.dataset.originalText;
+            return;
+        }
+
+        // التحقق المتقدم لرقم الجوال (للتأكد من تنسيقه)
+        if (!phonePattern.test(cleanPhone)) {
+             showStatus('error', 'رقم الجوال غير صحيح. يجب أن يبدأ بالرقم 05 وأن يتكون من 10 أرقام بالضبط.');
+             submitBtn.disabled = false;
+             submitBtn.textContent = submitBtn.dataset.originalText;
+             return;
+        }
+
+        // 2. إعداد رسالة الواتساب
+        let message = `✅ طلب حجز موعد!%0A*يرجى تأكيد التفاصيل التالية:*%0Aالاسم: ${name}%0Aالجوال: 966${cleanPhone.substring(1)}%0Aالخدمة: ${serviceType}%0Aالمدينة: ${city}`;
+        if(district) message += `%0Aالحي: ${district}`;
+        if(pkg) message += `%0Aالباقة المختارة: ${pkg}`;
+
+        message += `%0Aالتاريخ المطلوب: ${dateOnly}`;
+        message += `%0Aالوقت المطلوب: ${timeSlot}`;
+
+        if(notesVal) message += `%0Aتفاصيل الطلب/الملاحظات: ${notesVal}`;
+        if(maplink) message += `%0Aرابط الموقع: ${maplink}`;
+        if(coupon_code) message += `%0Aالكوبون المستخدم: ${coupon_code}`;
+
+        // 🛑 رقم واتساب خدمة العملاء (المُعدَّل)
+        const whatsappNumber = '966503700676';
+        const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(decodeURIComponent(message))}`;
+
+        const formElement = document.getElementById('modalBookingForm');
+        const postData = new FormData(formElement);
+        postData.append('action', 'book_now');
+
+        // 3. الإرسال إلى خادم جوجل
+        fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            body: postData,
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('فشل الاتصال بالخادم. تحقق من الرابط والأذونات.');
+            }
+            return response.json();
+        })
+        .then(data => {
+
+            if (data.status === 'success') {
+                // ✅ نجاح: عرض رسالة نجاح سريعة ثم الفتح بـ window.open
+                showStatus('success', 'تم تسجيل طلب الحجز بنجاح. جارٍ فتح تطبيق واتساب للتأكيد...');
+
+                // 🛑 التحويل المباشر إلى واتساب
+                window.location.href = whatsappUrl;
+
+                // إغلاق المودال لإنهاء العملية
+                setTimeout(closeBooking, 1000);
+
+            } else {
+                // 🛑 فشل: عرض رسالة الخطأ من Google Apps Script (مثل: الموعد محجوز)
+                showStatus('error', data.message || 'فشل في حفظ البيانات. يرجى مراجعة سجلات Apps Script.');
+                submitBtn.disabled = false;
+                submitBtn.textContent = submitBtn.dataset.originalText;
+            }
+        })
+        .catch(err => {
+            // خطأ في الشبكة أو الاتصال
+            console.error('Fetch Error:', err);
+            showStatus('error', 'حدث خطأ في الاتصال بالشبكة أو الخادم: ' + err.message);
+            submitBtn.disabled = false;
+            submitBtn.textContent = submitBtn.dataset.originalText;
+        });
+    }
+
+
+    // حاسبة السعر البسيطة
+    function calculatePrice(){
+      const service = document.getElementById('calc_service').value;
+      const area = parseFloat(document.getElementById('calc_area').value) || 0;
+      let basePerM2 = 0;
+
+      if(service === 'تنظيف سريع') basePerM2 = 5.4;
+      else if(service === 'تنظيف شامل') basePerM2 = 9.5;
+      else if(service === 'تنظيف بعد البناء') basePerM2 = 15.0;
+
+      // تغيير الحد الأدنى للسعر إلى 140 ريال
+      let estimated = Math.max(Math.round(basePerM2 * area), 140);
+      document.getElementById('calcResult').textContent = `السعر التقريبي: ${estimated.toLocaleString()} ر.س ( ${service} - ${area} م² )`;
+    }
+
+    // سلوك الهيدر
+    (function(){
+      const header = document.getElementById('siteHeader');
+      const brand = document.querySelector('.brand');
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+      const navContainer = document.getElementById('mainNav');
+      const sections = ['offers','services','pricing','why-choose-us','about','contact'].map(id=>document.getElementById(id)).filter(Boolean); // 🛑 تحديث: ترتيب الأقسام
+      let lastActiveId = '';
+
+      function onScroll(){
+        if(window.scrollY > 20) {
+          header.classList.add('scrolled');
+          header.classList.remove('initial-gradient');
+          if(brand) brand.style.color = '#000';
+        } else {
+          header.classList.remove('scrolled');
+          header.classList.add('initial-gradient');
+          if(brand) brand.style.color = '';
+        }
+
+        let currentId = '';
+        for(let i=0;i<sections.length;i++){
+          const s = sections[i];
+          const rect = s.getBoundingClientRect();
+          if(rect.height === 0) continue; // 🩹 تجاهل الأقسام المخفية (مثل "العروض" عند عدم وجود عروض فعّالة)
+          if(rect.top <= 120) currentId = s.id;
+        }
+
+        // 🩹 إصلاح: إذا وصل المستخدم فعلياً لنهاية الصفحة (حتى لو قسم "التواصل" قصيراً
+        // ولا يصل للحد rect.top<=120)، نفعّل آخر قسم يدوياً
+        const atPageBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 4);
+        if(atPageBottom && sections.length){
+          currentId = sections[sections.length - 1].id;
+        }
+
+        navLinks.forEach(a => {
+          a.classList.remove('active');
+          if(a.getAttribute('href') === `#${currentId}`) a.classList.add('active');
+        });
+
+        // 🎯 تمرير الشريط أفقياً تلقائياً لإظهار الأيقونة النشطة حتى لو كانت خارج نطاق الرؤية
+        if(currentId && currentId !== lastActiveId && navContainer){
+          lastActiveId = currentId;
+          const activeLink = navContainer.querySelector(`.nav-link[href="#${currentId}"]`);
+          if(activeLink){
+            const cRect = navContainer.getBoundingClientRect();
+            const lRect = activeLink.getBoundingClientRect();
+            const offset = (lRect.left + lRect.right)/2 - (cRect.left + cRect.right)/2;
+            navContainer.scrollBy({ left: offset, behavior:'smooth' });
+          }
+        }
+      }
+
+      navLinks.forEach(a=>{
+        a.addEventListener('click', function(e){
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if(!target) return;
+          const headerHeight = document.getElementById('siteHeader').offsetHeight;
+          const top = target.getBoundingClientRect().top + window.pageYOffset - headerHeight - 12;
+          window.scrollTo({ top, behavior:'smooth' });
+        }, {passive:false});
+      });
+
+      window.addEventListener('scroll', onScroll, { passive:true });
+      window.addEventListener('load', onScroll);
+    })();
+
+    // الشريط العائم السفلي: يظهر عند النزول ويختفي الهيدر العلوي، والعكس عند الصعود (جوال/تابلت فقط)
+    (function(){
+      const header = document.getElementById('siteHeader');
+      const spacer = document.getElementById('headerSpacer');
+      const floatingNav = document.getElementById('floatingNav');
+      const whatsappBtn = document.getElementById('floatingWhatsappBtn');
+      const bookingBtn = document.getElementById('floatingBookingBtn');
+      if(!header || !floatingNav) return;
+
+      function setRaised(raised){
+        if(whatsappBtn) whatsappBtn.classList.toggle('raised', raised);
+        if(bookingBtn) bookingBtn.classList.toggle('raised', raised);
+      }
+
+      let lastY = window.scrollY;
+      let ticking = false;
+      let lastToggleTime = 0;
+      const THRESHOLD = 15;      // أقل مسافة تمرير لاعتبارها حركة فعلية
+      const REVEAL_AFTER = 90;   // لا يبدأ الإخفاء إلا بعد النزول عن هذه المسافة من الأعلى
+      const COOLDOWN_MS = 350;   // 🩹 منع تبديل الحالة أكثر من مرة خلال فترة قصيرة (يمنع الوميض)
+
+      function isMobile(){ return window.innerWidth < 768; }
+
+      function update(){
+        const y = window.scrollY;
+        if(!isMobile() || y <= REVEAL_AFTER){
+          header.classList.remove('hide-on-scroll');
+          if(spacer) spacer.classList.remove('collapsed');
+          floatingNav.classList.remove('show');
+          setRaised(false);
+          lastY = y;
+          ticking = false;
+          return;
+        }
+
+        const diff = y - lastY;
+        const now = Date.now();
+        if(Math.abs(diff) > THRESHOLD && (now - lastToggleTime) > COOLDOWN_MS){
+          if(diff > 0){
+            // نزول: إخفاء الهيدر وإظهار الشريط العائم
+            header.classList.add('hide-on-scroll');
+            if(spacer) spacer.classList.add('collapsed');
+            floatingNav.classList.add('show');
+            setRaised(true);
+          } else {
+            // صعود: إظهار الهيدر وإخفاء الشريط العائم
+            header.classList.remove('hide-on-scroll');
+            if(spacer) spacer.classList.remove('collapsed');
+            floatingNav.classList.remove('show');
+            setRaised(false);
+          }
+          lastY = y;
+          lastToggleTime = now;
+        }
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', function(){
+        if(!ticking){
+          window.requestAnimationFrame(update);
+          ticking = true;
+        }
+      }, { passive:true });
+
+      window.addEventListener('resize', function(){
+        if(!isMobile()){
+          header.classList.remove('hide-on-scroll');
+          if(spacer) spacer.classList.remove('collapsed');
+          floatingNav.classList.remove('show');
+          setRaised(false);
+        }
+      });
+    })();
+
+    // التنقل الآلي للموبايل
+    (function(){
+      const mobileIds = ['card-economy','card-standard','card-premium'];
+      const btnMap = {
+        'card-economy': document.getElementById('btn-economy'),
+        'card-standard': document.getElementById('btn-standard'),
+        'card-premium': document.getElementById('btn-premium')
+      };
+      let autoIndex = 0;
+      let autoTimer = null;
+      let pauseUntil = 0;
+      const AUTO_INTERVAL = 2500;
+      const PAUSE_MS = 12000;
+
+      function hideAllMobileCards(){
+        mobileIds.forEach(id=>{
+          const el = document.getElementById(id);
+          if(el) {
+            el.classList.add('mobile-hidden');
+            el.classList.remove('active-package');
+          }
+        });
+        Object.values(btnMap).forEach(b=>{ if(b) b.classList.remove('active-mobile'); });
+      }
+
+      function showCard(id){
+        hideAllMobileCards();
+        const el = document.getElementById(id);
+        if(!el) return;
+        el.classList.remove('mobile-hidden');
+        el.classList.add('active-package');
+        const btn = btnMap[id];
+        if(btn) btn.classList.add('active-mobile');
+      }
+
+      function rotateStep(){
+        if(window.innerWidth > 767) return;
+        if(Date.now() < pauseUntil) return;
+        const id = mobileIds[autoIndex % mobileIds.length];
+        showCard(id);
+        autoIndex = (autoIndex + 1) % mobileIds.length;
+      }
+
+      function startAutoRotate(){
+        stopAutoRotate();
+        rotateStep();
+        autoTimer = setInterval(rotateStep, AUTO_INTERVAL);
+      }
+
+      function stopAutoRotate(){
+        if(autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = null;
+        }
+      }
+
+      window.userSelectPackage = function(id){
+        showCard(id);
+        pauseUntil = Date.now() + PAUSE_MS;
+        autoIndex = mobileIds.indexOf(id);
+        if(autoIndex < 0) autoIndex = 0;
+        autoIndex = (autoIndex + 1) % mobileIds.length;
+      };
+
+      window.addEventListener('resize', function(){
+        if(window.innerWidth > 767){
+          mobileIds.forEach(id=>{
+            const el = document.getElementById(id);
+            if(el) {
+              el.classList.remove('mobile-hidden');
+              el.classList.remove('active-package');
+            }
+          });
+          Object.values(btnMap).forEach(b=>{ if(b) b.classList.remove('active-mobile'); });
+          stopAutoRotate();
+        } else {
+          hideAllMobileCards();
+          startAutoRotate();
+        }
+      }, { passive:true });
+
+      window.addEventListener('load', function(){
+        if(window.innerWidth <= 767){
+          hideAllMobileCards();
+          startAutoRotate();
+        } else {
+          mobileIds.forEach(id=>{
+            const el = document.getElementById(id);
+            if(el) el.classList.remove('mobile-hidden');
+          });
+        }
+      }, { passive:true });
+
+      mobileIds.forEach(id=>{
+        const el = document.getElementById(id);
+        if(!el) return;
+        el.addEventListener('click', function(){
+          pauseUntil = Date.now() + PAUSE_MS;
+        }, {passive:true});
+      });
+    })();
+
+    // 🛑 ضبط روابط الرقم (المُعدَّل إلى 966503700676)
+    (function(){
+      const phone = '966503700676';
+      const fwh = document.getElementById('floatingWhatsappBtn');
+      if(fwh && !fwh.hasAttribute('data-wa-keep')) fwh.setAttribute('href', `https://wa.me/${phone}`);
+      if(window.matchMedia && matchMedia('(pointer:coarse)').matches) document.querySelectorAll('[data-wa-keep]').forEach(a=> a.removeAttribute('target'));
+      document.querySelectorAll('a[href^="https://wa.me/"]:not(#secondWhatsappLink):not([data-wa-keep])').forEach(a=> a.setAttribute('href', `https://wa.me/${phone}`));
+      document.querySelectorAll('a[href^="tel:"]:not(#secondPhoneLink)').forEach(a=> a.setAttribute('href', `tel:${phone}`));
+    })();
+
+    // تأثير نبض زر الحجز
+    (function(){
+      const btn = document.getElementById('floatingBookingBtn');
+      if(!btn) return;
+      const INTERVAL = 10000;
+      const CLOSED_DURATION = 800;
+      function doPulse(){
+        btn.classList.add('closed');
+        setTimeout(()=> btn.classList.remove('closed'), CLOSED_DURATION);
+      }
+      setTimeout(() => {
+        doPulse();
+        setInterval(doPulse, INTERVAL);
+      }, 800);
+    })();
+
+    // footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+    loadPublicOffers();
+
+    // focus outlines
+    document.querySelectorAll('.nav-pill,a,button').forEach(el=>{
+      el.addEventListener('focus', ()=> el.classList.add('ring-2','ring-offset-2'), {passive:true});
+      el.addEventListener('blur', ()=> el.classList.remove('ring-2','ring-offset-2'), {passive:true});
+    });
+
+    // عبارات الهيدر
+    (function(){
+      const subtitles = [
+        "نظافة احترافية بمعايير الشركات الكبرى",
+        "خدمة سريعة وآمنة لمنزلك أو مكتبك",
+        "فِرق مُدربة ومعدات متطورة",
+        "حجز سهل و متابعة حتى الرضا التام",
+        "تنظيف بعد البناء مع معدات خاصة",
+        "مواد تنظيف آمنة وصديقة للعائلة",
+        "دقة في المواعيد واهتمام بالتفاصيل",
+        "خدمة ما بعد التنفيذ لضمان الرضا",
+        "فريق فلبيني جاهز لتقديم أفضل تجربة تنظيف لمنزلك أو مكتبك"
+      ];
+
+      const el = document.getElementById('heroSubtitle');
+      if(!el) return;
+
+      let idx = 0;
+      function showNext(){
+        el.classList.remove('show');
+        setTimeout(()=> {
+          el.textContent = subtitles[idx];
+          el.classList.add('show');
+          idx = (idx + 1) % subtitles.length;
+        }, 250);
+      }
+
+      el.textContent = subtitles[0];
+      setTimeout(()=> el.classList.add('show'), 80);
+      idx = 1;
+
+      const intervalMs = 3000;
+      let rot = setInterval(showNext, intervalMs);
+
+      const heroBtn = document.getElementById('heroBookingBtn');
+      if(heroBtn){
+        heroBtn.addEventListener('click', ()=> {
+          clearInterval(rot);
+        }, {passive:true});
+        heroBtn.addEventListener('click', ()=> openBooking());
+      }
+
+      document.addEventListener('visibilitychange', function(){
+        if(document.hidden) clearInterval(rot);
+        else rot = setInterval(showNext, intervalMs);
+      }, {passive:true});
+    })();
+
+    // ===================================================================================================
+    // 💡 التعديل الجديد: عرض بطاقة نشطة والتبديل بينها وبين بطاقات مصغرة
+    // ===================================================================================================
+    (function() {
+        const activeContainer = document.getElementById('activeWhyCardContainer');
+        const switchingList = document.getElementById('whySwitchingList');
+        if (!activeContainer || !switchingList) return;
+
+        // البيانات الخاصة بالبطاقات (تم تبسيطها لاستخدام رموز تعبيرية بدلاً من صور assets)
+        const data = [
+          { icon: '🧑‍🤝‍🧑', title: 'طاقم متخصص', desc: 'فريق فلبيني مُدرّب ومؤهل لتقديم أعلى معايير النظافة والخدمة. نؤمن أن النظافة تجربة متكاملة.' },
+          { icon: '🛡️', title: 'جودة وأمان', desc: 'نستخدم مواد آمنة وصديقة للبيئة لضمان بيئة سليمة لعائلتك. نلتزم بأعلى معايير السلامة والجودة.' },
+          { icon: '🕒', title: 'دقة بالمواعيد', desc: 'نلتزم بالوقت المحدد ونتابع طلبك خطوة بخطوة حتى الرضا التام. لنتائج تُلبي توقعاتك دائماً.' },
+          { icon: '🛠️', title: 'معدات متطورة', desc: 'استخدام أحدث الأدوات والتقنيات للتنظيف العميق والفعّال في جميع أنواع المواقع.' }
+        ];
+
+        let currentIndex = 0;
+        const INTERVAL = 3000; // 3 ثواني للتبديل التلقائي
+        const FADE_DURATION = 400; // مدة التلاشي بالمللي ثانية
+        let rotationTimer = null;
+
+        // دالة لعرض محتوى البطاقة النشطة (الكبيرة)
+        function renderActiveCard(item) {
+            activeContainer.innerHTML = `
+                <div class="flex items-center justify-center md:justify-start gap-4 mb-4">
+                  <div class="text-primary mx-auto w-16 h-16 flex items-center justify-center rounded-full bg-primary/10 flex-shrink-0">
+                      <span style="font-size: 32px;">${item.icon}</span>
+                  </div>
+                  <h3 class="text-2xl md:text-3xl font-extrabold text-dark">${item.title}</h3>
+                </div>
+                <p class="text-lg text-gray-700 leading-relaxed">${item.desc}</p>
+            `;
+        }
+
+        // دالة لعرض البطاقات المصغرة للتبديل
+        function buildSwitchingList() {
+            switchingList.innerHTML = '';
+            data.forEach((item, index) => {
+                const miniCard = document.createElement('div');
+                miniCard.className = 'why-mini-card';
+                miniCard.setAttribute('data-index', index);
+                miniCard.onclick = () => {
+                    clearInterval(rotationTimer); // إيقاف التدوير عند النقر اليدوي
+                    setActiveCard(index);
+                    startAutoRotate(); // استئناف التدوير بعد فترة
+                };
+
+                miniCard.innerHTML = `
+                    <div class="mini-icon text-white mb-1 mx-auto w-10 h-10 flex items-center justify-center rounded-full bg-primary transition-colors">
+                        <span style="font-size: 20px;">${item.icon}</span>
+                    </div>
+                    <h4 class="text-sm font-bold whitespace-nowrap overflow-hidden text-ellipsis">${item.title}</h4>
+                `;
+                switchingList.appendChild(miniCard);
+            });
+        }
+
+        // دالة لضبط البطاقة النشطة (سواء تلقائياً أو يدوياً)
+        function setActiveCard(index) {
+            // 1. تطبيق تأثير التلاشي على البطاقة الكبيرة
+            activeContainer.classList.add('fade-out');
+
+            setTimeout(() => {
+                // 2. تحديث المحتوى
+                currentIndex = index;
+                renderActiveCard(data[currentIndex]);
+
+                // 3. إنهاء تأثير التلاشي
+                activeContainer.classList.remove('fade-out');
+
+                // 4. تحديث حالة البطاقات المصغرة
+                const miniCards = switchingList.querySelectorAll('.why-mini-card');
+                miniCards.forEach((card, i) => {
+                    if (i === currentIndex) {
+                        card.classList.add('active-mini');
+                    } else {
+                        card.classList.remove('active-mini');
+                    }
+                });
+
+            }, FADE_DURATION); // انتظر حتى يكتمل التلاشي
+        }
+
+        // التدوير التلقائي
+        function rotateStep() {
+            let nextIndex = (currentIndex + 1) % data.length;
+            setActiveCard(nextIndex);
+        }
+
+        function startAutoRotate() {
+          stopAutoRotate();
+          rotationTimer = setInterval(rotateStep, INTERVAL);
+        }
+
+        function stopAutoRotate() {
+          if (rotationTimer) {
+            clearInterval(rotationTimer);
+            rotationTimer = null;
+          }
+        }
+
+        // 5. التشغيل عند التحميل
+        buildSwitchingList();
+        setActiveCard(0); // عرض البطاقة الأولى عند التحميل
+        startAutoRotate();
+
+        // إيقاف التشغيل التلقائي عند الخروج من التبويب أو الصفحة
+        document.addEventListener('visibilitychange', function(){
+            if(document.hidden) stopAutoRotate();
+            else startAutoRotate();
+        });
+
+    })();
+  </script>
+
+</body>
+</html>
